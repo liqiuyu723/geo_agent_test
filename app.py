@@ -1,15 +1,19 @@
-"""Geology Knowledge Q&A Agent — FastAPI backend.
+"""Geology Knowledge Q&A Agent — FastAPI backend (bilingual EN/ZH).
 
-A lightweight, offline question-answering agent over a curated geology
-knowledge base. Matching is done with a transparent keyword/overlap scoring
-function (no external API or model required).
+A lightweight, offline question-answering agent over a curated bilingual
+geology knowledge base. Matching is done with a transparent keyword/overlap
+scoring function (no external API or model required).
+
+Language handling: the user's question language is auto-detected by the
+presence of CJK characters. Chinese questions get Chinese answers; English
+questions get English answers. Both share the same underlying entries.
 """
 from __future__ import annotations
 
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
@@ -21,7 +25,7 @@ KB_PATH = BASE_DIR / "data" / "geology_kb.json"
 STATIC_DIR = BASE_DIR / "static"
 
 # English stop words ignored when scoring, so common words don't dominate.
-STOP_WORDS = {
+STOP_WORDS_EN = {
     "a", "an", "the", "is", "are", "was", "were", "be", "been", "of", "to",
     "in", "on", "for", "and", "or", "what", "how", "why", "when", "where",
     "which", "who", "do", "does", "did", "it", "its", "that", "this", "these",
@@ -29,15 +33,52 @@ STOP_WORDS = {
     "can", "could", "would", "should", "about", "tell", "explain", "between",
 }
 
+# Common Chinese function-word bigrams to drop. We rely on bigram tokens for
+# Chinese matching (since single characters are too noisy), so this is the
+# right granularity to filter at.
+STOP_WORDS_ZH = {
+    "什么", "怎么", "怎样", "如何", "为什么", "为啥", "是啥", "请问",
+    "可以", "能否", "知道", "告诉", "解释", "区别", "不同", "之间",
+}
+
+LATIN_RE = re.compile(r"[a-z0-9]+")
+CJK_RE = re.compile(r"[一-鿿]+")
+HAS_CJK_RE = re.compile(r"[一-鿿]")
+
+
+def detect_lang(text: str) -> Literal["zh", "en"]:
+    """Return 'zh' if the text contains any CJK character, else 'en'."""
+    return "zh" if HAS_CJK_RE.search(text or "") else "en"
+
 
 def _tokenize(text: str) -> list[str]:
-    """Lowercase and split text into alphanumeric word tokens."""
-    return re.findall(r"[a-z0-9]+", text.lower())
+    """Split text into searchable tokens.
+
+    For Latin script: lowercase alphanumeric words.
+    For Chinese: each run of CJK characters contributes both single
+    characters (unigrams) and overlapping two-character bigrams. Bigrams
+    are what actually drive matching since single characters are filtered
+    out by the length>1 rule in _content_tokens.
+    """
+    text = (text or "").lower()
+    tokens: list[str] = LATIN_RE.findall(text)
+    for run in CJK_RE.findall(text):
+        tokens.extend(list(run))  # unigrams (filtered later by length)
+        for i in range(len(run) - 1):
+            tokens.append(run[i : i + 2])  # bigrams
+    return tokens
 
 
 def _content_tokens(text: str) -> set[str]:
-    """Tokenize and drop stop words."""
-    return {t for t in _tokenize(text) if t not in STOP_WORDS and len(t) > 1}
+    """Tokenize and drop stop words and length-1 tokens (noise)."""
+    out: set[str] = set()
+    for t in _tokenize(text):
+        if len(t) <= 1:
+            continue
+        if t in STOP_WORDS_EN or t in STOP_WORDS_ZH:
+            continue
+        out.add(t)
+    return out
 
 
 class KnowledgeBase:
@@ -47,17 +88,23 @@ class KnowledgeBase:
         raw = json.loads(path.read_text(encoding="utf-8"))
         self.meta: dict[str, Any] = raw.get("meta", {})
         self.entries: list[dict[str, Any]] = raw.get("entries", [])
-        # Pre-compute searchable token sets and phrase lists per entry.
+        # Pre-compute searchable token sets across BOTH languages so a single
+        # entry is reachable from either an English or a Chinese question.
         for entry in self.entries:
-            phrases = [entry["question"]] + entry.get("keywords", [])
-            entry["_tokens"] = _content_tokens(
-                " ".join(phrases) + " " + entry.get("topic", "")
+            phrases = (
+                [entry["question"], entry.get("question_zh", "")]
+                + entry.get("keywords", [])
+                + entry.get("keywords_zh", [])
+                + [entry.get("topic", ""), entry.get("topic_zh", "")]
             )
-            entry["_phrases"] = [p.lower() for p in phrases]
+            joined = " ".join(p for p in phrases if p)
+            entry["_tokens"] = _content_tokens(joined)
+            entry["_phrases"] = [p.lower() for p in phrases if p]
 
     def search(self, question: str, top_k: int = 3) -> list[dict[str, Any]]:
         """Return up to top_k entries scored by relevance, best first."""
-        q_lower = question.lower()
+        lang = detect_lang(question)
+        q_lower = (question or "").lower()
         q_tokens = _content_tokens(question)
         scored: list[tuple[float, dict[str, Any]]] = []
 
@@ -76,14 +123,21 @@ class KnowledgeBase:
         scored.sort(key=lambda pair: pair[0], reverse=True)
         results = []
         for score, entry in scored[:top_k]:
-            # Confidence: overlap relative to how many query words we matched.
             confidence = min(1.0, score / (len(q_tokens) + 2))
+            if lang == "zh":
+                topic = entry.get("topic_zh") or entry["topic"]
+                q_display = entry.get("question_zh") or entry["question"]
+                a_display = entry.get("answer_zh") or entry["answer"]
+            else:
+                topic = entry["topic"]
+                q_display = entry["question"]
+                a_display = entry["answer"]
             results.append(
                 {
                     "id": entry["id"],
-                    "topic": entry["topic"],
-                    "question": entry["question"],
-                    "answer": entry["answer"],
+                    "topic": topic,
+                    "question": q_display,
+                    "answer": a_display,
                     "score": round(score, 2),
                     "confidence": round(confidence, 2),
                 }
@@ -94,8 +148,8 @@ class KnowledgeBase:
 kb = KnowledgeBase(KB_PATH)
 app = FastAPI(
     title="Geology Knowledge Q&A Agent",
-    description="Offline geology question-answering over a curated knowledge base.",
-    version="1.0.0",
+    description="Offline bilingual (EN/ZH) geology question-answering over a curated knowledge base.",
+    version="2.0.0",
 )
 
 
@@ -116,36 +170,50 @@ class AskResponse(BaseModel):
     question: str
     answer: str
     matched: bool
+    lang: Literal["zh", "en"]
     best: Match | None = None
     related: list[Match] = []
 
 
-FALLBACK = (
+FALLBACK_EN = (
     "I don't have a confident answer for that in my geology knowledge base yet. "
     "Try rephrasing, or ask about rocks, minerals, plate tectonics, earthquakes, "
     "volcanoes, geologic time, weathering, fossils, or groundwater."
 )
+FALLBACK_ZH = (
+    "我在地质知识库里没找到把握很高的答案。可以换个说法再问，"
+    "或试试这些话题：岩石、矿物、板块构造、地震、火山、地质年代、风化与侵蚀、化石、地下水。"
+)
 
 
 @app.get("/api/topics")
-def topics() -> dict[str, Any]:
-    """List the topics and sample questions available in the KB."""
+def topics(lang: str = "zh") -> dict[str, Any]:
+    """List the topics and sample questions available in the KB.
+
+    Pass ?lang=en for English, defaults to Chinese (the primary UI language).
+    """
+    is_zh = lang.lower().startswith("zh")
     seen: dict[str, list[str]] = {}
     for entry in kb.entries:
-        seen.setdefault(entry["topic"], []).append(entry["question"])
-    return {"meta": kb.meta, "topics": seen, "count": len(kb.entries)}
+        topic = (entry.get("topic_zh") if is_zh else entry["topic"]) or entry["topic"]
+        q = (entry.get("question_zh") if is_zh else entry["question"]) or entry["question"]
+        seen.setdefault(topic, []).append(q)
+    return {"meta": kb.meta, "topics": seen, "count": len(kb.entries), "lang": "zh" if is_zh else "en"}
 
 
 @app.post("/api/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
     """Answer a geology question from the knowledge base."""
     question = (req.question or "").strip()
+    lang = detect_lang(question)
+    fallback = FALLBACK_ZH if lang == "zh" else FALLBACK_EN
+
     if not question:
-        return AskResponse(question=question, answer=FALLBACK, matched=False)
+        return AskResponse(question=question, answer=fallback, matched=False, lang=lang)
 
     results = kb.search(question, top_k=3)
     if not results or results[0]["score"] < 1:
-        return AskResponse(question=question, answer=FALLBACK, matched=False)
+        return AskResponse(question=question, answer=fallback, matched=False, lang=lang)
 
     best = results[0]
     related = [Match(**r) for r in results[1:]]
@@ -153,6 +221,7 @@ def ask(req: AskRequest) -> AskResponse:
         question=question,
         answer=best["answer"],
         matched=True,
+        lang=lang,
         best=Match(**best),
         related=related,
     )

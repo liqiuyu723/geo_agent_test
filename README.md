@@ -1,18 +1,23 @@
-# 🪨 Geology Knowledge Q&A Agent
+# 🪨 Geology Knowledge Q&A Agent / 地质知识问答智能体
 
-A lightweight, **offline** geology question-answering agent with a simple chat web UI.
-Ask about rocks, minerals, plate tectonics, earthquakes, volcanoes, geologic time,
-weathering, fossils, groundwater, and more. Answers come from a curated knowledge
-base — **no API key or external model required**.
+A lightweight, **offline**, **bilingual (English / 中文)** geology question-answering
+agent with a simple chat web UI. Ask about rocks, minerals, plate tectonics,
+earthquakes, volcanoes, geologic time, weathering, fossils, groundwater, and more.
+Answers come from a curated knowledge base — **no API key or external model required**.
+
+一个轻量、离线、**支持中英双语**的地质知识问答智能体，自带聊天式网页界面。
+内置岩石、矿物、板块构造、地震、火山、地质年代、风化侵蚀、化石、地下水等主题的精选问答。
+**无需 API key，无需联网**。
 
 Built with FastAPI (Python) and a small vanilla-JS frontend.
 
 ## Features
 
 - 💬 Chat-style web interface with sample questions
-- 🔍 Transparent keyword/overlap scoring over a curated geology knowledge base
-- 📚 20+ curated Q&A entries across 9 topics
-- 🧪 Test suite with `pytest`
+- 🌏 **Bilingual: ask in English or 中文, the agent replies in the same language**
+- 🔍 Transparent keyword/overlap scoring (Latin tokens + CJK unigram/bigram)
+- 📚 21 curated Q&A entries across 10 topics, fully bilingual
+- 🧪 Test suite with `pytest` (14 tests covering EN/ZH)
 - 🔌 Clean JSON API (`/api/ask`, `/api/topics`) you can call from other apps
 - 🌐 Fully offline — no API keys, no network calls at runtime
 
@@ -24,7 +29,10 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 
 # 2. install dependencies
-pip install -r requirements.txt
+#    On Python 3.14, force prebuilt wheels to avoid compiling pydantic-core from source:
+pip install --only-binary :all: -r requirements.txt
+#    On Python 3.12 / 3.13 a plain install is fine:
+#    pip install -r requirements.txt
 
 # 3. run the app
 uvicorn app:app --reload
@@ -75,14 +83,16 @@ Returns the available topics, sample questions, and entry count.
 
 ## How it works
 
-The agent tokenizes the user's question (dropping common stop words) and scores
-each knowledge-base entry by:
+The agent detects the question language by the presence of Chinese characters,
+tokenizes the question, and scores each knowledge-base entry by:
 
-1. **Token overlap** with the entry's question, keywords, and topic.
+1. **Token overlap** with the entry's questions, keywords, and topic — in both
+   languages, so an entry is reachable from an English *or* Chinese question.
+   English uses lowercase word tokens; Chinese uses character bigrams.
 2. A **phrase bonus** when a keyword phrase appears verbatim in the question.
 
-The best-scoring entry is returned as the answer, with related entries as
-follow-ups. If nothing scores above the threshold, the agent returns a helpful
+The best-scoring entry is returned in the question's language (Chinese question →
+Chinese answer). If nothing scores above the threshold, the agent returns a helpful
 fallback instead of guessing.
 
 ## Running tests
@@ -93,15 +103,19 @@ pytest -q
 
 ## Extending the knowledge base
 
-Add a new object to the `entries` array in `data/geology_kb.json`:
+Add a new object to the `entries` array in `data/geology_kb.json` (keep both languages):
 
 ```json
 {
   "id": "unique-slug",
   "topic": "Minerals",
+  "topic_zh": "矿物",
   "question": "Canonical question?",
+  "question_zh": "规范的中文问题？",
   "keywords": ["alt phrasing", "synonyms", "key terms"],
-  "answer": "The answer text."
+  "keywords_zh": ["别名", "同义词", "关键词"],
+  "answer": "The answer text.",
+  "answer_zh": "中文答案。"
 }
 ```
 

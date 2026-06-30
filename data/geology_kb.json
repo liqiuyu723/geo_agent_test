@@ -1,9 +1,10 @@
 {
   "meta": {
     "title": "Geology Knowledge Base",
-    "description": "Curated geology question-answer knowledge base for the geology Q&A agent.",
-    "language": "en",
-    "version": "1.0.0",
+    "title_zh": "地质知识库",
+    "description": "Curated bilingual (English/Chinese) geology question-answer knowledge base.",
+    "language": "en+zh",
+    "version": "2.0.0",
     "sources": [
       "General geoscience knowledge",
       "USGS public-domain materials (https://www.usgs.gov/)",
@@ -14,149 +15,233 @@
     {
       "id": "rock-types",
       "topic": "Rocks",
+      "topic_zh": "岩石",
       "question": "What are the three main types of rocks?",
+      "question_zh": "岩石分为哪三大类？",
       "keywords": ["three types of rock", "rock types", "kinds of rock", "main rocks", "classify rocks"],
-      "answer": "There are three main rock types, grouped by how they form: (1) Igneous rocks form when molten magma or lava cools and solidifies (e.g. granite, basalt). (2) Sedimentary rocks form from compacted and cemented sediments or precipitated minerals (e.g. sandstone, limestone, shale). (3) Metamorphic rocks form when existing rocks are altered by heat and pressure without melting (e.g. marble from limestone, gneiss from granite)."
+      "keywords_zh": ["三大类岩石", "岩石分类", "岩石种类", "三种岩石", "岩石有哪几类"],
+      "answer": "There are three main rock types, grouped by how they form: (1) Igneous rocks form when molten magma or lava cools and solidifies (e.g. granite, basalt). (2) Sedimentary rocks form from compacted and cemented sediments or precipitated minerals (e.g. sandstone, limestone, shale). (3) Metamorphic rocks form when existing rocks are altered by heat and pressure without melting (e.g. marble from limestone, gneiss from granite).",
+      "answer_zh": "按成因，岩石分为三大类：（1）岩浆岩（火成岩）——由岩浆或熔岩冷却凝固形成，如花岗岩、玄武岩；（2）沉积岩——由沉积物压实胶结或化学沉淀形成，如砂岩、石灰岩、页岩；（3）变质岩——由已有岩石在高温高压下未熔融而变化形成，如石灰岩变成大理岩、花岗岩变成片麻岩。"
     },
     {
       "id": "igneous-rocks",
       "topic": "Rocks",
+      "topic_zh": "岩石",
       "question": "What are igneous rocks?",
+      "question_zh": "什么是岩浆岩（火成岩）？",
       "keywords": ["igneous", "magma cooling", "lava rock", "volcanic rock", "intrusive", "extrusive"],
-      "answer": "Igneous rocks form from the cooling and crystallization of magma (molten rock). Intrusive (plutonic) igneous rocks, like granite, cool slowly underground and have large crystals. Extrusive (volcanic) igneous rocks, like basalt and obsidian, cool quickly at the surface and have fine or glassy textures."
+      "keywords_zh": ["岩浆岩", "火成岩", "岩浆冷却", "侵入岩", "喷出岩", "花岗岩玄武岩"],
+      "answer": "Igneous rocks form from the cooling and crystallization of magma (molten rock). Intrusive (plutonic) igneous rocks, like granite, cool slowly underground and have large crystals. Extrusive (volcanic) igneous rocks, like basalt and obsidian, cool quickly at the surface and have fine or glassy textures.",
+      "answer_zh": "岩浆岩（火成岩）由岩浆（熔融岩石）冷却结晶而成。侵入岩（深成岩）如花岗岩，在地下缓慢冷却，晶体较大；喷出岩（火山岩）如玄武岩、黑曜岩，在地表快速冷却，质地细密或呈玻璃状。"
     },
     {
       "id": "sedimentary-rocks",
       "topic": "Rocks",
+      "topic_zh": "岩石",
       "question": "What are sedimentary rocks?",
+      "question_zh": "什么是沉积岩？",
       "keywords": ["sedimentary", "sediment", "sandstone", "limestone", "shale", "layers", "strata"],
-      "answer": "Sedimentary rocks form at or near Earth's surface from the accumulation, compaction, and cementation of sediment, or from chemical precipitation. Common examples include sandstone (cemented sand grains), shale (compacted mud), and limestone (mostly calcium carbonate). They often preserve layering (strata) and fossils."
+      "keywords_zh": ["沉积岩", "沉积物", "砂岩", "石灰岩", "页岩", "地层", "层理"],
+      "answer": "Sedimentary rocks form at or near Earth's surface from the accumulation, compaction, and cementation of sediment, or from chemical precipitation. Common examples include sandstone (cemented sand grains), shale (compacted mud), and limestone (mostly calcium carbonate). They often preserve layering (strata) and fossils.",
+      "answer_zh": "沉积岩在地表或近地表形成，由沉积物的堆积、压实、胶结，或化学沉淀而成。常见的有砂岩（胶结的砂粒）、页岩（压实的泥）、石灰岩（主要是碳酸钙）。它们常保留层理构造和化石。"
     },
     {
       "id": "metamorphic-rocks",
       "topic": "Rocks",
+      "topic_zh": "岩石",
       "question": "What are metamorphic rocks?",
+      "question_zh": "什么是变质岩？",
       "keywords": ["metamorphic", "heat and pressure", "marble", "gneiss", "schist", "foliation"],
-      "answer": "Metamorphic rocks form when existing rocks (igneous, sedimentary, or other metamorphic rocks) are transformed by heat, pressure, and chemically active fluids without fully melting. Examples: marble forms from limestone, slate and schist from shale, and gneiss from granite. Many show foliation, a banded or layered alignment of minerals."
+      "keywords_zh": ["变质岩", "高温高压", "大理岩", "片麻岩", "片岩", "板岩", "片理"],
+      "answer": "Metamorphic rocks form when existing rocks (igneous, sedimentary, or other metamorphic rocks) are transformed by heat, pressure, and chemically active fluids without fully melting. Examples: marble forms from limestone, slate and schist from shale, and gneiss from granite. Many show foliation, a banded or layered alignment of minerals.",
+      "answer_zh": "变质岩由已有岩石（岩浆岩、沉积岩或其他变质岩）在高温、高压和化学活性流体作用下、未完全熔融而转变形成。例如：石灰岩变成大理岩，页岩变成板岩和片岩，花岗岩变成片麻岩。许多变质岩具有片理（矿物呈条带状或层状定向排列）。"
     },
     {
       "id": "rock-cycle",
       "topic": "Processes",
+      "topic_zh": "地质作用",
       "question": "What is the rock cycle?",
+      "question_zh": "什么是岩石循环？",
       "keywords": ["rock cycle", "how rocks change", "rock transformation"],
-      "answer": "The rock cycle describes how the three rock types continuously transform into one another over geologic time. Igneous rock can weather into sediment that becomes sedimentary rock; burial heat and pressure turn rocks metamorphic; and deep melting returns material to magma, which cools again into igneous rock. The cycle is driven by plate tectonics, the water cycle, and Earth's internal heat."
+      "keywords_zh": ["岩石循环", "岩石如何转化", "岩石转变", "三大岩类互相转化"],
+      "answer": "The rock cycle describes how the three rock types continuously transform into one another over geologic time. Igneous rock can weather into sediment that becomes sedimentary rock; burial heat and pressure turn rocks metamorphic; and deep melting returns material to magma, which cools again into igneous rock. The cycle is driven by plate tectonics, the water cycle, and Earth's internal heat.",
+      "answer_zh": "岩石循环描述三大岩类在漫长地质时间里如何相互转化：岩浆岩风化成沉积物，再形成沉积岩；埋深后的高温高压使岩石变成变质岩；深部熔融又使物质回到岩浆，冷却后再次形成岩浆岩。这一循环由板块构造、水循环和地球内部热量共同驱动。"
     },
     {
       "id": "plate-tectonics",
       "topic": "Plate Tectonics",
+      "topic_zh": "板块构造",
       "question": "What is plate tectonics?",
+      "question_zh": "什么是板块构造（板块构造学说）？",
       "keywords": ["plate tectonics", "tectonic plates", "moving plates", "continental drift"],
-      "answer": "Plate tectonics is the theory that Earth's rigid outer shell (the lithosphere) is broken into large plates that move slowly over the softer asthenosphere beneath. Plate motions, driven by mantle convection and slab pull, cause earthquakes, volcanism, mountain building, and the opening and closing of ocean basins. It unified earlier ideas like continental drift and seafloor spreading."
+      "keywords_zh": ["板块构造", "板块运动", "构造板块", "大陆漂移", "板块学说"],
+      "answer": "Plate tectonics is the theory that Earth's rigid outer shell (the lithosphere) is broken into large plates that move slowly over the softer asthenosphere beneath. Plate motions, driven by mantle convection and slab pull, cause earthquakes, volcanism, mountain building, and the opening and closing of ocean basins. It unified earlier ideas like continental drift and seafloor spreading.",
+      "answer_zh": "板块构造学说认为，地球坚硬的外壳（岩石圈）被分割成若干大板块，它们在下方较软的软流圈上缓慢移动。板块运动由地幔对流和板片拖曳驱动，引发地震、火山、造山运动以及大洋盆地的张开与闭合。它统一了早期的大陆漂移说和海底扩张说。"
     },
     {
       "id": "plate-boundaries",
       "topic": "Plate Tectonics",
+      "topic_zh": "板块构造",
       "question": "What are the types of plate boundaries?",
+      "question_zh": "板块边界有哪些类型？",
       "keywords": ["plate boundaries", "convergent", "divergent", "transform", "boundary types"],
-      "answer": "There are three main plate boundary types: (1) Divergent boundaries, where plates move apart and new crust forms (e.g. mid-ocean ridges). (2) Convergent boundaries, where plates collide, forming subduction zones, volcanic arcs, or mountain ranges. (3) Transform boundaries, where plates slide past each other horizontally (e.g. the San Andreas Fault)."
+      "keywords_zh": ["板块边界", "汇聚型", "离散型", "转换型", "边界类型", "俯冲带"],
+      "answer": "There are three main plate boundary types: (1) Divergent boundaries, where plates move apart and new crust forms (e.g. mid-ocean ridges). (2) Convergent boundaries, where plates collide, forming subduction zones, volcanic arcs, or mountain ranges. (3) Transform boundaries, where plates slide past each other horizontally (e.g. the San Andreas Fault).",
+      "answer_zh": "板块边界主要有三种类型：（1）离散型边界——板块相互分离、形成新地壳，如大洋中脊；（2）汇聚型边界——板块相互碰撞，形成俯冲带、火山弧或山脉；（3）转换型边界——板块沿水平方向相互错动，如圣安德烈斯断层。"
     },
     {
       "id": "earthquakes",
       "topic": "Hazards",
+      "topic_zh": "地质灾害",
       "question": "What causes earthquakes?",
+      "question_zh": "地震是怎么发生的？",
       "keywords": ["earthquake", "seismic", "fault slip", "what causes earthquakes", "tremor"],
-      "answer": "Earthquakes are caused by the sudden release of energy stored in rocks, most commonly when stress along a fault overcomes friction and the rock slips. This releases seismic waves that shake the ground. Most earthquakes occur near plate boundaries. The point underground where rupture begins is the focus (hypocenter); the point on the surface directly above is the epicenter."
+      "keywords_zh": ["地震", "地震成因", "断层错动", "地震是怎么发生", "震源", "震中"],
+      "answer": "Earthquakes are caused by the sudden release of energy stored in rocks, most commonly when stress along a fault overcomes friction and the rock slips. This releases seismic waves that shake the ground. Most earthquakes occur near plate boundaries. The point underground where rupture begins is the focus (hypocenter); the point on the surface directly above is the epicenter.",
+      "answer_zh": "地震是岩石中积累的能量突然释放造成的，最常见的情形是断层上的应力超过摩擦力、岩石发生错动。错动释放出地震波，使地面震动。多数地震发生在板块边界附近。地下开始破裂的点叫震源（震源），其正上方的地表点叫震中。"
     },
     {
       "id": "earthquake-measurement",
       "topic": "Hazards",
+      "topic_zh": "地质灾害",
       "question": "How are earthquakes measured?",
+      "question_zh": "地震的大小是怎么测量的？",
       "keywords": ["richter", "magnitude", "moment magnitude", "seismograph", "measure earthquake", "intensity"],
-      "answer": "Earthquake size is measured by magnitude, which reflects the energy released. The modern standard is the moment magnitude scale (Mw), which has largely replaced the older Richter scale for large events. Magnitude is logarithmic: each whole number is about 32 times more energy. Shaking effects at a location are described separately by intensity scales like the Modified Mercalli scale. Instruments called seismographs record ground motion."
+      "keywords_zh": ["里氏震级", "震级", "矩震级", "地震仪", "地震测量", "烈度"],
+      "answer": "Earthquake size is measured by magnitude, which reflects the energy released. The modern standard is the moment magnitude scale (Mw), which has largely replaced the older Richter scale for large events. Magnitude is logarithmic: each whole number is about 32 times more energy. Shaking effects at a location are described separately by intensity scales like the Modified Mercalli scale. Instruments called seismographs record ground motion.",
+      "answer_zh": "地震大小用震级衡量，它反映释放的能量。现代标准是矩震级（Mw），在大地震中已基本取代旧的里氏震级。震级是对数尺度：每增加一级，能量约增大 32 倍。某地的震动影响则用烈度（如修订麦加利烈度表）单独描述。记录地面运动的仪器叫地震仪。"
     },
     {
       "id": "volcanoes",
       "topic": "Hazards",
+      "topic_zh": "地质灾害",
       "question": "How do volcanoes form?",
+      "question_zh": "火山是怎么形成的？",
       "keywords": ["volcano", "volcanoes", "eruption", "magma chamber", "lava"],
-      "answer": "Volcanoes form where magma from the mantle or crust reaches the surface. This happens mainly at subduction zones (where one plate sinks and melts), at divergent boundaries (mid-ocean ridges), and over hotspots (mantle plumes, like Hawaii). Magma collects in a chamber, and when pressure and gas content are high enough, it erupts as lava, ash, and gases."
+      "keywords_zh": ["火山", "火山形成", "火山喷发", "岩浆房", "熔岩", "热点"],
+      "answer": "Volcanoes form where magma from the mantle or crust reaches the surface. This happens mainly at subduction zones (where one plate sinks and melts), at divergent boundaries (mid-ocean ridges), and over hotspots (mantle plumes, like Hawaii). Magma collects in a chamber, and when pressure and gas content are high enough, it erupts as lava, ash, and gases.",
+      "answer_zh": "火山形成于地幔或地壳中的岩浆到达地表之处。这主要发生在俯冲带（一个板块下沉并熔融）、离散型边界（大洋中脊）以及热点（地幔柱，如夏威夷）之上。岩浆汇集在岩浆房中，当压力和气体含量足够高时，便以熔岩、火山灰和气体的形式喷发。"
     },
     {
       "id": "minerals-definition",
       "topic": "Minerals",
+      "topic_zh": "矿物",
       "question": "What is a mineral?",
+      "question_zh": "什么是矿物？",
       "keywords": ["what is a mineral", "mineral definition", "minerals"],
-      "answer": "A mineral is a naturally occurring, inorganic solid with a definite chemical composition and an ordered internal (crystalline) atomic structure. Examples include quartz, feldspar, calcite, and pyrite. Rocks are typically aggregates of one or more minerals. A mineral differs from a rock in having a specific composition and crystal structure."
+      "keywords_zh": ["矿物", "什么是矿物", "矿物定义", "矿物是什么"],
+      "answer": "A mineral is a naturally occurring, inorganic solid with a definite chemical composition and an ordered internal (crystalline) atomic structure. Examples include quartz, feldspar, calcite, and pyrite. Rocks are typically aggregates of one or more minerals. A mineral differs from a rock in having a specific composition and crystal structure.",
+      "answer_zh": "矿物是天然形成的无机固体，具有确定的化学成分和有序的内部（晶体）原子结构。例如石英、长石、方解石、黄铁矿。岩石通常是一种或多种矿物的集合体。矿物与岩石的区别在于：矿物有特定的成分和晶体结构。"
     },
     {
       "id": "mineral-vs-rock",
       "topic": "Minerals",
+      "topic_zh": "矿物",
       "question": "What is the difference between a rock and a mineral?",
+      "question_zh": "岩石和矿物有什么区别？",
       "keywords": ["rock vs mineral", "difference rock mineral", "mineral or rock"],
-      "answer": "A mineral is a single naturally occurring substance with a fixed chemical formula and crystal structure (e.g. quartz, SiO2). A rock is a solid aggregate made of one or more minerals (or mineral-like material). For example, granite is a rock composed of the minerals quartz, feldspar, and mica."
+      "keywords_zh": ["岩石和矿物的区别", "岩石矿物区别", "矿物和岩石不同", "岩石与矿物"],
+      "answer": "A mineral is a single naturally occurring substance with a fixed chemical formula and crystal structure (e.g. quartz, SiO2). A rock is a solid aggregate made of one or more minerals (or mineral-like material). For example, granite is a rock composed of the minerals quartz, feldspar, and mica.",
+      "answer_zh": "矿物是单一的天然物质，具有固定的化学式和晶体结构（如石英 SiO₂）。岩石则是由一种或多种矿物（或类矿物物质）组成的固体集合体。例如，花岗岩是一种岩石，由石英、长石、云母等矿物组成。"
     },
     {
       "id": "mohs-hardness",
       "topic": "Minerals",
+      "topic_zh": "矿物",
       "question": "What is the Mohs hardness scale?",
+      "question_zh": "什么是莫氏硬度（摩氏硬度）？",
       "keywords": ["mohs", "hardness", "scratch test", "mineral hardness"],
-      "answer": "The Mohs hardness scale ranks a mineral's resistance to scratching from 1 (softest) to 10 (hardest). The reference minerals are: 1 talc, 2 gypsum, 3 calcite, 4 fluorite, 5 apatite, 6 orthoclase feldspar, 7 quartz, 8 topaz, 9 corundum, and 10 diamond. A mineral can scratch any with a lower number. The scale is relative, not linear."
+      "keywords_zh": ["莫氏硬度", "摩氏硬度", "硬度", "刻划", "矿物硬度"],
+      "answer": "The Mohs hardness scale ranks a mineral's resistance to scratching from 1 (softest) to 10 (hardest). The reference minerals are: 1 talc, 2 gypsum, 3 calcite, 4 fluorite, 5 apatite, 6 orthoclase feldspar, 7 quartz, 8 topaz, 9 corundum, and 10 diamond. A mineral can scratch any with a lower number. The scale is relative, not linear.",
+      "answer_zh": "莫氏硬度按矿物抗刻划的能力从 1（最软）到 10（最硬）排序。标准矿物依次为：1 滑石、2 石膏、3 方解石、4 萤石、5 磷灰石、6 正长石、7 石英、8 黄玉、9 刚玉、10 金刚石。硬度高的能刻划硬度低的。该尺度是相对的，并非线性。"
     },
     {
       "id": "geologic-time",
       "topic": "Geologic Time",
+      "topic_zh": "地质年代",
       "question": "What is the geologic time scale?",
+      "question_zh": "什么是地质年代表？",
       "keywords": ["geologic time", "geological time scale", "eons", "eras", "periods", "time scale"],
-      "answer": "The geologic time scale divides Earth's ~4.6-billion-year history into nested units: eons, eras, periods, epochs, and ages. The four eons are the Hadean, Archean, Proterozoic, and Phanerozoic. The Phanerozoic (the last ~539 million years) is split into the Paleozoic, Mesozoic, and Cenozoic eras. Boundaries are defined by major changes in the rock and fossil record, such as mass extinctions."
+      "keywords_zh": ["地质年代", "地质年代表", "宙", "代", "纪", "地质时间"],
+      "answer": "The geologic time scale divides Earth's ~4.6-billion-year history into nested units: eons, eras, periods, epochs, and ages. The four eons are the Hadean, Archean, Proterozoic, and Phanerozoic. The Phanerozoic (the last ~539 million years) is split into the Paleozoic, Mesozoic, and Cenozoic eras. Boundaries are defined by major changes in the rock and fossil record, such as mass extinctions.",
+      "answer_zh": "地质年代表把地球约 46 亿年的历史划分为层层嵌套的单位：宙、代、纪、世、期。四个宙是冥古宙、太古宙、元古宙和显生宙。显生宙（最近约 5.39 亿年）又分为古生代、中生代和新生代。各界线由岩石和化石记录中的重大变化（如生物大灭绝）来界定。"
     },
     {
       "id": "earth-age",
       "topic": "Geologic Time",
+      "topic_zh": "地质年代",
       "question": "How old is the Earth?",
-      "keywords": ["age of earth", "how old is earth", "earth age", "4.6 billion"],
-      "answer": "Earth is about 4.54 billion years old (4.54 ± 0.05 billion years). This age comes mainly from radiometric dating of meteorites and the oldest Earth and Moon materials, using the decay of isotopes such as uranium to lead."
+      "question_zh": "地球有多少岁？地球的年龄是多少？",
+      "keywords": ["age of earth", "how old is earth", "earth age"],
+      "keywords_zh": ["地球年龄", "地球多少岁", "地球多大", "地球多老", "46亿年"],
+      "answer": "Earth is about 4.54 billion years old (4.54 ± 0.05 billion years). This age comes mainly from radiometric dating of meteorites and the oldest Earth and Moon materials, using the decay of isotopes such as uranium to lead.",
+      "answer_zh": "地球约有 45.4 亿年的历史（45.4 ± 0.5 亿年）。这一年龄主要来自对陨石以及地球和月球最古老物质的放射性测年，依据是铀衰变为铅等同位素衰变。"
     },
     {
       "id": "radiometric-dating",
       "topic": "Methods",
+      "topic_zh": "研究方法",
       "question": "How do geologists determine the age of rocks?",
+      "question_zh": "地质学家如何确定岩石的年龄？",
       "keywords": ["radiometric dating", "age of rocks", "carbon dating", "isotope dating", "absolute age", "half life"],
-      "answer": "Geologists use two main approaches. Relative dating orders events using principles like superposition (older layers lie below younger ones). Absolute (numerical) dating uses radiometric methods, measuring the decay of radioactive isotopes (e.g. uranium-lead, potassium-argon, carbon-14) against their known half-lives. Carbon-14 works for organic material up to ~50,000 years; uranium-lead can date rocks billions of years old."
+      "keywords_zh": ["放射性测年", "岩石年龄", "碳十四测年", "同位素测年", "绝对年龄", "半衰期"],
+      "answer": "Geologists use two main approaches. Relative dating orders events using principles like superposition (older layers lie below younger ones). Absolute (numerical) dating uses radiometric methods, measuring the decay of radioactive isotopes (e.g. uranium-lead, potassium-argon, carbon-14) against their known half-lives. Carbon-14 works for organic material up to ~50,000 years; uranium-lead can date rocks billions of years old.",
+      "answer_zh": "地质学家主要用两种方法。相对测年依据地层叠覆律等原理排定先后顺序（越老的地层在越下方）。绝对（数值）测年用放射性方法，测量放射性同位素（如铀-铅、钾-氩、碳-14）相对其已知半衰期的衰变量。碳-14 适用于约 5 万年内的有机物；铀-铅可测定数十亿年的岩石。"
     },
     {
       "id": "weathering-erosion",
       "topic": "Processes",
+      "topic_zh": "地质作用",
       "question": "What is the difference between weathering and erosion?",
+      "question_zh": "风化和侵蚀有什么区别？",
       "keywords": ["weathering", "erosion", "difference weathering erosion", "breakdown of rock"],
-      "answer": "Weathering is the breakdown of rocks in place, by physical means (e.g. freeze-thaw, abrasion) or chemical means (e.g. dissolution, oxidation). Erosion is the transport of the resulting loosened material away by agents such as water, wind, ice, or gravity. In short: weathering breaks rock down, erosion carries it away. Deposition is when the transported material settles in a new location."
+      "keywords_zh": ["风化", "侵蚀", "风化和侵蚀的区别", "风化侵蚀不同", "岩石破碎"],
+      "answer": "Weathering is the breakdown of rocks in place, by physical means (e.g. freeze-thaw, abrasion) or chemical means (e.g. dissolution, oxidation). Erosion is the transport of the resulting loosened material away by agents such as water, wind, ice, or gravity. In short: weathering breaks rock down, erosion carries it away. Deposition is when the transported material settles in a new location.",
+      "answer_zh": "风化是岩石在原地被分解，包括物理方式（如冻融、磨蚀）和化学方式（如溶解、氧化）。侵蚀是把风化产生的松散物质由水、风、冰或重力等营力搬运走。简言之：风化把岩石分解，侵蚀把它搬走。被搬运的物质在新地点沉降下来则叫沉积。"
     },
     {
       "id": "fossils",
       "topic": "Paleontology",
+      "topic_zh": "古生物",
       "question": "How do fossils form?",
+      "question_zh": "化石是怎么形成的？",
       "keywords": ["fossil", "fossils", "fossilization", "how fossils form", "petrified"],
-      "answer": "Fossils are preserved remains or traces of ancient life. Most form when an organism is buried quickly by sediment, protecting it from decay. Over time, minerals can replace original tissues (permineralization/petrification), or the remains leave molds and casts. Fossils are most common in sedimentary rocks and are key evidence for dating strata and reconstructing past life."
+      "keywords_zh": ["化石", "化石形成", "化石是怎么形成", "石化", "矿化"],
+      "answer": "Fossils are preserved remains or traces of ancient life. Most form when an organism is buried quickly by sediment, protecting it from decay. Over time, minerals can replace original tissues (permineralization/petrification), or the remains leave molds and casts. Fossils are most common in sedimentary rocks and are key evidence for dating strata and reconstructing past life.",
+      "answer_zh": "化石是古代生物保存下来的遗体或遗迹。多数化石的形成是因为生物被沉积物迅速掩埋，免于腐烂。随时间推移，矿物可以替换原有组织（矿化/石化），或遗体留下印模与铸型。化石在沉积岩中最常见，是确定地层年代和重建远古生命的重要证据。"
     },
     {
       "id": "soil-formation",
       "topic": "Processes",
+      "topic_zh": "地质作用",
       "question": "How is soil formed?",
+      "question_zh": "土壤是怎么形成的？",
       "keywords": ["soil", "soil formation", "how soil forms", "regolith", "horizons"],
-      "answer": "Soil forms through the weathering of parent rock combined with the addition of organic matter from living things. Five main factors control it: parent material, climate, organisms, topography, and time. Over time soil develops layers called horizons (such as topsoil and subsoil). Full soil development can take hundreds to thousands of years."
+      "keywords_zh": ["土壤", "土壤形成", "土壤怎么形成", "成土", "土壤层"],
+      "answer": "Soil forms through the weathering of parent rock combined with the addition of organic matter from living things. Five main factors control it: parent material, climate, organisms, topography, and time. Over time soil develops layers called horizons (such as topsoil and subsoil). Full soil development can take hundreds to thousands of years.",
+      "answer_zh": "土壤是母岩风化与生物提供的有机质共同作用形成的。五个主要成土因素是：母质、气候、生物、地形和时间。随时间推移，土壤发育出称为土层（如表土层、心土层）的层次。完整的土壤发育可能需要数百到数千年。"
     },
     {
       "id": "minerals-resources",
       "topic": "Resources",
+      "topic_zh": "矿产资源",
       "question": "What are ores and mineral resources?",
+      "question_zh": "什么是矿石和矿产资源？",
       "keywords": ["ore", "mineral resources", "mining", "economic minerals", "metals"],
-      "answer": "An ore is a naturally occurring rock or sediment that contains a metal or valuable mineral in high enough concentration to be economically extracted. Ore deposits form by varied processes including magmatic crystallization, hydrothermal fluids, and sedimentary concentration. Examples include hematite and magnetite (iron), bauxite (aluminum), and chalcopyrite (copper)."
+      "keywords_zh": ["矿石", "矿产资源", "采矿", "经济矿物", "金属矿"],
+      "answer": "An ore is a naturally occurring rock or sediment that contains a metal or valuable mineral in high enough concentration to be economically extracted. Ore deposits form by varied processes including magmatic crystallization, hydrothermal fluids, and sedimentary concentration. Examples include hematite and magnetite (iron), bauxite (aluminum), and chalcopyrite (copper).",
+      "answer_zh": "矿石是天然产出的岩石或沉积物，其中金属或有价值矿物的含量足够高，可被经济地开采。矿床的形成方式多样，包括岩浆结晶、热液作用和沉积富集等。例如赤铁矿和磁铁矿（铁）、铝土矿（铝）、黄铜矿（铜）。"
     },
     {
       "id": "groundwater",
       "topic": "Hydrogeology",
+      "topic_zh": "水文地质",
       "question": "What is groundwater and an aquifer?",
+      "question_zh": "什么是地下水和含水层？",
       "keywords": ["groundwater", "aquifer", "water table", "hydrogeology", "wells"],
-      "answer": "Groundwater is water that fills the pore spaces and fractures in soil and rock below the surface. The top of the saturated zone is the water table. An aquifer is a body of rock or sediment that can store and transmit usable amounts of groundwater (e.g. sandstone or gravel). Aquifers supply wells and springs and are a major source of fresh water."
+      "keywords_zh": ["地下水", "含水层", "地下水位", "水文地质", "水井", "潜水面"],
+      "answer": "Groundwater is water that fills the pore spaces and fractures in soil and rock below the surface. The top of the saturated zone is the water table. An aquifer is a body of rock or sediment that can store and transmit usable amounts of groundwater (e.g. sandstone or gravel). Aquifers supply wells and springs and are a major source of fresh water.",
+      "answer_zh": "地下水是充填于地表以下土壤和岩石的孔隙与裂隙中的水。饱和带的顶面叫地下水位（潜水面）。含水层是能储存并输送可观地下水量的岩石或沉积物体（如砂岩或砾石）。含水层为水井和泉水供水，是淡水的重要来源。"
     }
   ]
 }

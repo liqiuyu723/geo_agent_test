@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geology Knowledge Q&A Agent</title>
+  <title>地质知识问答智能体</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <main class="app">
     <header class="header">
-      <h1>🪨 Geology Q&amp;A Agent</h1>
-      <p class="tagline">Ask me about rocks, minerals, plate tectonics, earthquakes, and more.</p>
+      <h1>🪨 地质知识问答智能体</h1>
+      <p class="tagline">问我关于岩石、矿物、板块构造、地震等地质问题。支持中英文。</p>
     </header>
 
     <section class="chat" id="chat" aria-live="polite">
       <div class="msg bot">
         <div class="bubble">
-          Hi! I'm an offline geology knowledge agent. Ask a question, or tap a sample below.
+          你好！我是一个离线的地质知识问答智能体。直接提问，或点下面的示例问题试试。
         </div>
       </div>
     </section>
 
-    <section class="samples" id="samples" aria-label="Sample questions"></section>
+    <section class="samples" id="samples" aria-label="示例问题"></section>
 
     <form class="composer" id="composer" autocomplete="off">
       <input
         type="text"
         id="question"
         name="question"
-        placeholder="e.g. What are the three types of rocks?"
-        aria-label="Your geology question"
+        placeholder="例如：岩石分为哪三大类？"
+        aria-label="你的地质问题"
         required
       />
-      <button type="submit" id="send">Ask</button>
+      <button type="submit" id="send">提问</button>
     </form>
   </main>
 

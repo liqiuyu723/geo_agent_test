@@ -35,17 +35,17 @@ async function ask(question) {
     let extra = "";
     if (data.matched && data.best) {
       const conf = Math.round(data.best.confidence * 100);
-      extra += `<div class="meta-line">Topic: ${escapeHtml(data.best.topic)} · confidence ${conf}%</div>`;
+      extra += `<div class="meta-line">主题：${escapeHtml(data.best.topic)} · 置信度 ${conf}%</div>`;
       if (data.related && data.related.length) {
         const items = data.related
           .map((r) => `<li>${escapeHtml(r.question)}</li>`)
           .join("");
-        extra += `<div class="related"><b>Related:</b><ul>${items}</ul></div>`;
+        extra += `<div class="related"><b>相关问题：</b><ul>${items}</ul></div>`;
       }
     }
     addMessage(data.answer, "bot", extra);
   } catch (err) {
-    addMessage("Sorry, I couldn't reach the server. Is the app running?", "bot");
+    addMessage("抱歉，连不上服务器。请确认应用是否在运行。", "bot");
   } finally {
     sendBtn.disabled = false;
     input.focus();
@@ -64,10 +64,10 @@ form.addEventListener("submit", (e) => {
   if (q) ask(q);
 });
 
-// Load sample questions from the KB topics endpoint.
+// 从知识库 topics 接口加载中文示例问题。
 async function loadSamples() {
   try {
-    const res = await fetch("/api/topics");
+    const res = await fetch("/api/topics?lang=zh");
     const data = await res.json();
     const questions = [];
     for (const topic of Object.keys(data.topics)) {
@@ -82,7 +82,7 @@ async function loadSamples() {
       samplesEl.appendChild(chip);
     });
   } catch (err) {
-    /* samples are optional */
+    /* 示例问题是可选的 */
   }
 }
 
