@@ -22,6 +22,7 @@ from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent
 KB_PATH = BASE_DIR / "data" / "geology_kb.json"
+SYNONYMS_PATH = BASE_DIR / "data" / "synonyms.json"
 STATIC_DIR = BASE_DIR / "static"
 
 # English stop words ignored when scoring, so common words don't dominate.
@@ -81,6 +82,45 @@ def _content_tokens(text: str) -> set[str]:
     return out
 
 
+def _load_synonyms(path: Path) -> dict[str, list[str]]:
+    """Load and flatten the synonym table into a single alias->terms map.
+
+    The file groups aliases by language for readability, but matching is
+    language-agnostic so we merge both groups. Returns {} if the file is
+    missing, so the agent still runs without it.
+    """
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    flat: dict[str, list[str]] = {}
+    for lang_key in ("zh", "en"):
+        for alias, terms in raw.get(lang_key, {}).items():
+            flat[alias.lower()] = [t.lower() for t in terms]
+    return flat
+
+
+SYNONYMS = _load_synonyms(SYNONYMS_PATH)
+
+
+def expand_with_synonyms(question: str, base_tokens: set[str]) -> set[str]:
+    """Add canonical-term tokens for any synonym alias found in the question.
+
+    An alias matches if it appears as a substring of the (lowercased) question,
+    which handles Chinese (no word boundaries) and multi-word English aliases
+    alike. The canonical terms are tokenized the same way as KB content so the
+    added tokens line up with what entries actually store.
+    """
+    if not SYNONYMS:
+        return base_tokens
+    q_lower = (question or "").lower()
+    expanded = set(base_tokens)
+    for alias, terms in SYNONYMS.items():
+        if alias and alias in q_lower:
+            for term in terms:
+                expanded |= _content_tokens(term)
+    return expanded
+
+
 class KnowledgeBase:
     """Loads geology entries and scores them against a user question."""
 
@@ -106,6 +146,9 @@ class KnowledgeBase:
         lang = detect_lang(question)
         q_lower = (question or "").lower()
         q_tokens = _content_tokens(question)
+        # Broaden recall: pull in canonical terms for any synonym alias the
+        # user typed (e.g. 石头 -> 岩石, "stone" -> "rock").
+        q_tokens = expand_with_synonyms(question, q_tokens)
         scored: list[tuple[float, dict[str, Any]]] = []
 
         for entry in self.entries:

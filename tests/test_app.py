@@ -1,7 +1,7 @@
 """Tests for the bilingual geology Q&A agent."""
 from fastapi.testclient import TestClient
 
-from app import app, kb, detect_lang, _tokenize
+from app import app, kb, detect_lang, _tokenize, SYNONYMS, expand_with_synonyms
 
 client = TestClient(app)
 
@@ -113,3 +113,39 @@ def test_ask_off_topic_fallback_en():
     body = res.json()
     assert body["matched"] is False
     assert "knowledge base" in body["answer"].lower()
+
+
+# --- Synonym expansion ---
+
+def test_synonyms_loaded():
+    assert SYNONYMS, "synonym table should be loaded"
+    assert "石头" in SYNONYMS
+
+
+def test_expand_adds_canonical_tokens():
+    # 石头 is not in any entry, but its canonical 岩石 is.
+    expanded = expand_with_synonyms("石头怎么分类", set())
+    assert "岩石" in expanded
+
+
+def test_ask_synonym_zh_stone():
+    # "石头怎么分类" should now reach the rock-types entry via 石头 -> 岩石.
+    res = client.post("/api/ask", json={"question": "石头怎么分类？"})
+    body = res.json()
+    assert body["matched"] is True
+    assert body["best"]["id"] == "rock-types"
+
+
+def test_ask_synonym_zh_groundwater_level():
+    # 潜水面 -> 地下水位 (groundwater entry)
+    res = client.post("/api/ask", json={"question": "潜水面是什么意思"})
+    body = res.json()
+    assert body["matched"] is True
+    assert body["best"]["id"] == "groundwater"
+
+
+def test_ask_synonym_en_stone():
+    res = client.post("/api/ask", json={"question": "how are stones classified"})
+    body = res.json()
+    assert body["matched"] is True
+    assert body["best"]["id"] == "rock-types"
