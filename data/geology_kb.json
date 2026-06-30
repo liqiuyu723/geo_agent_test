@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "title": "Geology Knowledge Base",
+    "description": "Curated geology question-answer knowledge base for the geology Q&A agent.",
+    "language": "en",
+    "version": "1.0.0",
+    "sources": [
+      "General geoscience knowledge",
+      "USGS public-domain materials (https://www.usgs.gov/)",
+      "Wikidata (CC0) and Wikipedia geology glossaries (CC BY-SA)"
+    ]
+  },
+  "entries": [
+    {
+      "id": "rock-types",
+      "topic": "Rocks",
+      "question": "What are the three main types of rocks?",
+      "keywords": ["three types of rock", "rock types", "kinds of rock", "main rocks", "classify rocks"],
+      "answer": "There are three main rock types, grouped by how they form: (1) Igneous rocks form when molten magma or lava cools and solidifies (e.g. granite, basalt). (2) Sedimentary rocks form from compacted and cemented sediments or precipitated minerals (e.g. sandstone, limestone, shale). (3) Metamorphic rocks form when existing rocks are altered by heat and pressure without melting (e.g. marble from limestone, gneiss from granite)."
+    },
+    {
+      "id": "igneous-rocks",
+      "topic": "Rocks",
+      "question": "What are igneous rocks?",
+      "keywords": ["igneous", "magma cooling", "lava rock", "volcanic rock", "intrusive", "extrusive"],
+      "answer": "Igneous rocks form from the cooling and crystallization of magma (molten rock). Intrusive (plutonic) igneous rocks, like granite, cool slowly underground and have large crystals. Extrusive (volcanic) igneous rocks, like basalt and obsidian, cool quickly at the surface and have fine or glassy textures."
+    },
+    {
+      "id": "sedimentary-rocks",
+      "topic": "Rocks",
+      "question": "What are sedimentary rocks?",
+      "keywords": ["sedimentary", "sediment", "sandstone", "limestone", "shale", "layers", "strata"],
+      "answer": "Sedimentary rocks form at or near Earth's surface from the accumulation, compaction, and cementation of sediment, or from chemical precipitation. Common examples include sandstone (cemented sand grains), shale (compacted mud), and limestone (mostly calcium carbonate). They often preserve layering (strata) and fossils."
+    },
+    {
+      "id": "metamorphic-rocks",
+      "topic": "Rocks",
+      "question": "What are metamorphic rocks?",
+      "keywords": ["metamorphic", "heat and pressure", "marble", "gneiss", "schist", "foliation"],
+      "answer": "Metamorphic rocks form when existing rocks (igneous, sedimentary, or other metamorphic rocks) are transformed by heat, pressure, and chemically active fluids without fully melting. Examples: marble forms from limestone, slate and schist from shale, and gneiss from granite. Many show foliation, a banded or layered alignment of minerals."
+    },
+    {
+      "id": "rock-cycle",
+      "topic": "Processes",
+      "question": "What is the rock cycle?",
+      "keywords": ["rock cycle", "how rocks change", "rock transformation"],
+      "answer": "The rock cycle describes how the three rock types continuously transform into one another over geologic time. Igneous rock can weather into sediment that becomes sedimentary rock; burial heat and pressure turn rocks metamorphic; and deep melting returns material to magma, which cools again into igneous rock. The cycle is driven by plate tectonics, the water cycle, and Earth's internal heat."
+    },
+    {
+      "id": "plate-tectonics",
+      "topic": "Plate Tectonics",
+      "question": "What is plate tectonics?",
+      "keywords": ["plate tectonics", "tectonic plates", "moving plates", "continental drift"],
+      "answer": "Plate tectonics is the theory that Earth's rigid outer shell (the lithosphere) is broken into large plates that move slowly over the softer asthenosphere beneath. Plate motions, driven by mantle convection and slab pull, cause earthquakes, volcanism, mountain building, and the opening and closing of ocean basins. It unified earlier ideas like continental drift and seafloor spreading."
+    },
+    {
+      "id": "plate-boundaries",
+      "topic": "Plate Tectonics",
+      "question": "What are the types of plate boundaries?",
+      "keywords": ["plate boundaries", "convergent", "divergent", "transform", "boundary types"],
+      "answer": "There are three main plate boundary types: (1) Divergent boundaries, where plates move apart and new crust forms (e.g. mid-ocean ridges). (2) Convergent boundaries, where plates collide, forming subduction zones, volcanic arcs, or mountain ranges. (3) Transform boundaries, where plates slide past each other horizontally (e.g. the San Andreas Fault)."
+    },
+    {
+      "id": "earthquakes",
+      "topic": "Hazards",
+      "question": "What causes earthquakes?",
+      "keywords": ["earthquake", "seismic", "fault slip", "what causes earthquakes", "tremor"],
+      "answer": "Earthquakes are caused by the sudden release of energy stored in rocks, most commonly when stress along a fault overcomes friction and the rock slips. This releases seismic waves that shake the ground. Most earthquakes occur near plate boundaries. The point underground where rupture begins is the focus (hypocenter); the point on the surface directly above is the epicenter."
+    },
+    {
+      "id": "earthquake-measurement",
+      "topic": "Hazards",
+      "question": "How are earthquakes measured?",
+      "keywords": ["richter", "magnitude", "moment magnitude", "seismograph", "measure earthquake", "intensity"],
+      "answer": "Earthquake size is measured by magnitude, which reflects the energy released. The modern standard is the moment magnitude scale (Mw), which has largely replaced the older Richter scale for large events. Magnitude is logarithmic: each whole number is about 32 times more energy. Shaking effects at a location are described separately by intensity scales like the Modified Mercalli scale. Instruments called seismographs record ground motion."
+    },
+    {
+      "id": "volcanoes",
+      "topic": "Hazards",
+      "question": "How do volcanoes form?",
+      "keywords": ["volcano", "volcanoes", "eruption", "magma chamber", "lava"],
+      "answer": "Volcanoes form where magma from the mantle or crust reaches the surface. This happens mainly at subduction zones (where one plate sinks and melts), at divergent boundaries (mid-ocean ridges), and over hotspots (mantle plumes, like Hawaii). Magma collects in a chamber, and when pressure and gas content are high enough, it erupts as lava, ash, and gases."
+    },
+    {
+      "id": "minerals-definition",
+      "topic": "Minerals",
+      "question": "What is a mineral?",
+      "keywords": ["what is a mineral", "mineral definition", "minerals"],
+      "answer": "A mineral is a naturally occurring, inorganic solid with a definite chemical composition and an ordered internal (crystalline) atomic structure. Examples include quartz, feldspar, calcite, and pyrite. Rocks are typically aggregates of one or more minerals. A mineral differs from a rock in having a specific composition and crystal structure."
+    },
+    {
+      "id": "mineral-vs-rock",
+      "topic": "Minerals",
+      "question": "What is the difference between a rock and a mineral?",
+      "keywords": ["rock vs mineral", "difference rock mineral", "mineral or rock"],
+      "answer": "A mineral is a single naturally occurring substance with a fixed chemical formula and crystal structure (e.g. quartz, SiO2). A rock is a solid aggregate made of one or more minerals (or mineral-like material). For example, granite is a rock composed of the minerals quartz, feldspar, and mica."
+    },
+    {
+      "id": "mohs-hardness",
+      "topic": "Minerals",
+      "question": "What is the Mohs hardness scale?",
+      "keywords": ["mohs", "hardness", "scratch test", "mineral hardness"],
+      "answer": "The Mohs hardness scale ranks a mineral's resistance to scratching from 1 (softest) to 10 (hardest). The reference minerals are: 1 talc, 2 gypsum, 3 calcite, 4 fluorite, 5 apatite, 6 orthoclase feldspar, 7 quartz, 8 topaz, 9 corundum, and 10 diamond. A mineral can scratch any with a lower number. The scale is relative, not linear."
+    },
+    {
+      "id": "geologic-time",
+      "topic": "Geologic Time",
+      "question": "What is the geologic time scale?",
+      "keywords": ["geologic time", "geological time scale", "eons", "eras", "periods", "time scale"],
+      "answer": "The geologic time scale divides Earth's ~4.6-billion-year history into nested units: eons, eras, periods, epochs, and ages. The four eons are the Hadean, Archean, Proterozoic, and Phanerozoic. The Phanerozoic (the last ~539 million years) is split into the Paleozoic, Mesozoic, and Cenozoic eras. Boundaries are defined by major changes in the rock and fossil record, such as mass extinctions."
+    },
+    {
+      "id": "earth-age",
+      "topic": "Geologic Time",
+      "question": "How old is the Earth?",
+      "keywords": ["age of earth", "how old is earth", "earth age", "4.6 billion"],
+      "answer": "Earth is about 4.54 billion years old (4.54 ± 0.05 billion years). This age comes mainly from radiometric dating of meteorites and the oldest Earth and Moon materials, using the decay of isotopes such as uranium to lead."
+    },
+    {
+      "id": "radiometric-dating",
+      "topic": "Methods",
+      "question": "How do geologists determine the age of rocks?",
+      "keywords": ["radiometric dating", "age of rocks", "carbon dating", "isotope dating", "absolute age", "half life"],
+      "answer": "Geologists use two main approaches. Relative dating orders events using principles like superposition (older layers lie below younger ones). Absolute (numerical) dating uses radiometric methods, measuring the decay of radioactive isotopes (e.g. uranium-lead, potassium-argon, carbon-14) against their known half-lives. Carbon-14 works for organic material up to ~50,000 years; uranium-lead can date rocks billions of years old."
+    },
+    {
+      "id": "weathering-erosion",
+      "topic": "Processes",
+      "question": "What is the difference between weathering and erosion?",
+      "keywords": ["weathering", "erosion", "difference weathering erosion", "breakdown of rock"],
+      "answer": "Weathering is the breakdown of rocks in place, by physical means (e.g. freeze-thaw, abrasion) or chemical means (e.g. dissolution, oxidation). Erosion is the transport of the resulting loosened material away by agents such as water, wind, ice, or gravity. In short: weathering breaks rock down, erosion carries it away. Deposition is when the transported material settles in a new location."
+    },
+    {
+      "id": "fossils",
+      "topic": "Paleontology",
+      "question": "How do fossils form?",
+      "keywords": ["fossil", "fossils", "fossilization", "how fossils form", "petrified"],
+      "answer": "Fossils are preserved remains or traces of ancient life. Most form when an organism is buried quickly by sediment, protecting it from decay. Over time, minerals can replace original tissues (permineralization/petrification), or the remains leave molds and casts. Fossils are most common in sedimentary rocks and are key evidence for dating strata and reconstructing past life."
+    },
+    {
+      "id": "soil-formation",
+      "topic": "Processes",
+      "question": "How is soil formed?",
+      "keywords": ["soil", "soil formation", "how soil forms", "regolith", "horizons"],
+      "answer": "Soil forms through the weathering of parent rock combined with the addition of organic matter from living things. Five main factors control it: parent material, climate, organisms, topography, and time. Over time soil develops layers called horizons (such as topsoil and subsoil). Full soil development can take hundreds to thousands of years."
+    },
+    {
+      "id": "minerals-resources",
+      "topic": "Resources",
+      "question": "What are ores and mineral resources?",
+      "keywords": ["ore", "mineral resources", "mining", "economic minerals", "metals"],
+      "answer": "An ore is a naturally occurring rock or sediment that contains a metal or valuable mineral in high enough concentration to be economically extracted. Ore deposits form by varied processes including magmatic crystallization, hydrothermal fluids, and sedimentary concentration. Examples include hematite and magnetite (iron), bauxite (aluminum), and chalcopyrite (copper)."
+    },
+    {
+      "id": "groundwater",
+      "topic": "Hydrogeology",
+      "question": "What is groundwater and an aquifer?",
+      "keywords": ["groundwater", "aquifer", "water table", "hydrogeology", "wells"],
+      "answer": "Groundwater is water that fills the pore spaces and fractures in soil and rock below the surface. The top of the saturated zone is the water table. An aquifer is a body of rock or sediment that can store and transmit usable amounts of groundwater (e.g. sandstone or gravel). Aquifers supply wells and springs and are a major source of fresh water."
+    }
+  ]
+}

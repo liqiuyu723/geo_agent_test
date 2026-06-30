@@ -1,0 +1,133 @@
+:root {
+  --bg: #0f1419;
+  --panel: #1a2129;
+  --panel-2: #232c36;
+  --accent: #d98a3d;
+  --accent-2: #6ba368;
+  --text: #e6e9ec;
+  --muted: #9aa6b2;
+  --bot: #2a3540;
+  --user: #3a5a40;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(160deg, #0f1419 0%, #16202a 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px 16px;
+  min-height: 100vh;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+
+.tagline {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chat {
+  flex: 1;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #29333d;
+}
+
+.msg { display: flex; }
+.msg.user { justify-content: flex-end; }
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.45;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.msg.bot .bubble { background: var(--bot); border-bottom-left-radius: 4px; }
+.msg.user .bubble { background: var(--user); border-bottom-right-radius: 4px; }
+
+.meta-line {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.related {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #3a464f;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.related b { color: var(--text); }
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.chip {
+  background: var(--panel-2);
+  border: 1px solid #303b45;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.chip:hover { background: #2c3742; border-color: var(--accent); }
+
+.composer {
+  display: flex;
+  gap: 8px;
+}
+
+#question {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #303b45;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+#question:focus { outline: none; border-color: var(--accent); }
+
+#send {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #1a1209;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+#send:hover { filter: brightness(1.08); }
+#send:disabled { opacity: 0.6; cursor: default; }

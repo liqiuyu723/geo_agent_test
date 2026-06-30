@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geology Knowledge Q&A Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>🪨 Geology Q&amp;A Agent</h1>
+      <p class="tagline">Ask me about rocks, minerals, plate tectonics, earthquakes, and more.</p>
+    </header>
+
+    <section class="chat" id="chat" aria-live="polite">
+      <div class="msg bot">
+        <div class="bubble">
+          Hi! I'm an offline geology knowledge agent. Ask a question, or tap a sample below.
+        </div>
+      </div>
+    </section>
+
+    <section class="samples" id="samples" aria-label="Sample questions"></section>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input
+        type="text"
+        id="question"
+        name="question"
+        placeholder="e.g. What are the three types of rocks?"
+        aria-label="Your geology question"
+        required
+      />
+      <button type="submit" id="send">Ask</button>
+    </form>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
